@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#171321">
+    <meta name="description" content="A colourful block puzzle game.">
+
+    <link rel="manifest" href="manifest.json">
+
+    <title>Block Puzzle Jewel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">PUZZLE GAME</p>
+                <h1>Block Jewel</h1>
+            </div>
+
+            <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme">
+                ☾
+            </button>
+        </header>
+
+        <section class="score-area">
+
+            <div class="score-card">
+                <span>Score</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="score-card">
+                <span>Best</span>
+                <strong id="bestScore">0</strong>
+            </div>
+
+            <div class="score-card">
+                <span>Combo</span>
+                <strong id="combo">0</strong>
+            </div>
+
+        </section>
+
+        <section class="game-board-wrapper">
+
+            <div id="board" class="board" aria-label="Game board"></div>
+
+            <div id="gameOver" class="game-over hidden">
+
+                <div class="game-over-card">
+                    <span class="game-over-icon">✦</span>
+
+                    <h2>Game Over</h2>
+
+                    <p>
+                        No more moves available.
+                    </p>
+
+                    <div class="final-score">
+                        <span>Your Score</span>
+                        <strong id="finalScore">0</strong>
+                    </div>
+
+                    <button id="restartButton" class="primary-button" type="button">
+                        Play Again
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="pieces-section">
+
+            <div class="pieces-header">
+                <h2>Choose a Block</h2>
+
+                <button id="newGameButton" class="small-button" type="button">
+                    ↻ New Game
+                </button>
+            </div>
+
+            <div id="pieces" class="pieces"></div>
+
+        </section>
+
+        <div id="message" class="message" aria-live="polite"></div>
+
+        <footer>
+            <p>Place blocks • Clear lines • Beat your high score</p>
+        </footer>
+
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
