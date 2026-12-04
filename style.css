@@ -665,3 +665,66 @@ footer p {
         height: 17px;
     }
 }
+
+
+/* ================================
+   NEW: PREVIEW, EFFECTS, SOUND BUTTON
+================================ */
+
+.cell {
+    transition:
+        transform 0.12s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* the landing spot takes the colour of the piece you are holding */
+.cell.preview-valid {
+    background: color-mix(in srgb, var(--glow, #9b5de5) 45%, transparent);
+}
+
+/* rows and columns this move would clear */
+.cell.will-clear {
+    z-index: 1;
+    box-shadow:
+        0 0 0 2px var(--glow, var(--accent)),
+        0 0 14px var(--glow, var(--accent));
+}
+
+.cell.will-clear .block {
+    filter: brightness(1.15);
+}
+
+/* pieces flying out of cleared blocks */
+.particle {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+/* "+35" and "Combo x3" over the board */
+.pop-text {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: clamp(22px, 6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-shadow:
+        0 2px 0 var(--accent-dark),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* sound and theme buttons side by side */
+.header-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button.is-off {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
