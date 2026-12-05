@@ -665,3 +665,317 @@ footer p {
         height: 17px;
     }
 }
+
+/* ================================
+   NEW: PREVIEW, EFFECTS, SOUND BUTTON
+================================ */
+
+.cell {
+    transition:
+        transform 0.12s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* the landing spot takes the colour of the piece you are holding */
+.cell.preview-valid {
+    background: color-mix(in srgb, var(--glow, #9b5de5) 55%, var(--empty-cell));
+}
+
+/* rows and columns this move would clear */
+.cell.will-clear {
+    z-index: 1;
+    box-shadow:
+        0 0 0 2px var(--glow, var(--accent)),
+        0 0 14px var(--glow, var(--accent));
+}
+
+.cell.will-clear .block {
+    filter: brightness(1.15);
+}
+
+/* pieces flying out of cleared blocks */
+.particle {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+/* "+35" and "Combo x3" over the board */
+.pop-text {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: clamp(22px, 6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-shadow:
+        0 2px 0 var(--accent-dark),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* sound and theme buttons side by side */
+.header-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button.is-off {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+
+/* ================================
+   NEW: DAILY PUZZLE BUTTONS
+================================ */
+
+.mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -8px 0 16px;
+}
+
+.small-button.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.share-button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.share-button[hidden] {
+    display: none;
+}
+
+
+/* ================================
+   NEW: NDEBELE LOOK
+   (switched on and off by the Ndebele button, it is the class "ndebele" on <body>)
+================================ */
+
+body.ndebele {
+    --nd-ink: #15110f;
+    --plaque: #f6efdf;
+    --wall-a: #c8372d;
+    --wall-b: #f6efdf;
+
+    --surface: #fffaf0;
+    --surface-soft: #eadfc6;
+    --text: #15110f;
+    --muted: #5e5347;
+    --border: #15110f;
+    --board: #15110f;
+    --empty-cell: #efe5cf;
+    --accent: #1f52b3;
+    --accent-dark: #163b86;
+    --shadow: 6px 6px 0 #15110f;
+
+    --red: #d8362b;
+    --orange: #f08a1f;
+    --yellow: #f4c21f;
+    --green: #1f9a52;
+    --blue: #2159b8;
+    --purple: #6b3fa8;
+    --pink: #e0357f;
+}
+
+body.ndebele.dark {
+    --plaque: #1f1a17;
+    --wall-a: #1a1614;
+    --wall-b: #2b2420;
+
+    --surface: #2a2420;
+    --surface-soft: #3a322c;
+    --text: #f6efdf;
+    --muted: #b3a695;
+    --board: #0f0c0b;
+    --empty-cell: #3a322c;
+    --accent: #f4c21f;
+    --accent-dark: #c99a00;
+    --shadow: 6px 6px 0 #0a0807;
+}
+
+/* the painted wall behind the game: triangles in two colours */
+body.ndebele {
+    background-color: var(--wall-a);
+    background-image:
+        linear-gradient(135deg, var(--wall-b) 25%, transparent 25%),
+        linear-gradient(225deg, var(--wall-b) 25%, transparent 25%),
+        linear-gradient(315deg, var(--wall-b) 25%, transparent 25%),
+        linear-gradient(45deg, var(--wall-b) 25%, transparent 25%);
+    background-size: 72px 72px;
+    background-position: -36px 0, -36px 0, 0 0, 0 0;
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+
+/* the game sits on a plaque, with a row of triangles along the top */
+body.ndebele .game-container {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 0 16px 24px;
+    background: var(--plaque);
+    border: 4px solid var(--nd-ink);
+    box-shadow: 10px 10px 0 var(--nd-ink);
+}
+
+body.ndebele .game-container::before {
+    content: "";
+    display: block;
+    height: 28px;
+    margin: 0 -16px 24px;
+    border-bottom: 4px solid var(--nd-ink);
+    background:
+        conic-gradient(from -45deg at bottom, var(--red) 0 90deg, transparent 0) 0 0 / 56px 100%,
+        conic-gradient(from 135deg at top, var(--blue) 0 90deg, transparent 0) 28px 0 / 56px 100%,
+        var(--yellow);
+}
+
+/* thick outlines, flat colours, square corners */
+body.ndebele .score-card,
+body.ndebele .game-board-wrapper,
+body.ndebele .pieces-section,
+body.ndebele .game-over-card {
+    border: 3px solid var(--nd-ink);
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: var(--shadow);
+}
+
+body.ndebele .board,
+body.ndebele .cell,
+body.ndebele .game-over {
+    border-radius: 0;
+}
+
+body.ndebele .game-over {
+    background: rgba(21, 17, 15, 0.72);
+    backdrop-filter: none;
+}
+
+body.ndebele .icon-button,
+body.ndebele .small-button,
+body.ndebele .primary-button {
+    border: 3px solid var(--nd-ink);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--nd-ink);
+}
+
+body.ndebele .small-button {
+    border-width: 2px;
+    box-shadow: 2px 2px 0 var(--nd-ink);
+}
+
+body.ndebele.dark .game-container {
+    border-color: #f6efdf;
+}
+
+body.ndebele.dark .primary-button,
+body.ndebele.dark .small-button.is-active {
+    color: var(--nd-ink);
+}
+
+body.ndebele .piece-slot {
+    border-radius: 0;
+}
+
+/* the blocks */
+body.ndebele .block,
+body.ndebele .piece-block {
+    position: relative;
+    border: 2px solid var(--nd-ink);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.ndebele .block::after {
+    display: none;
+}
+
+body.ndebele .color-red    { background: var(--red); }
+body.ndebele .color-orange { background: var(--orange); }
+body.ndebele .color-yellow { background: var(--yellow); }
+body.ndebele .color-green  { background: var(--green); }
+body.ndebele .color-blue   { background: var(--blue); }
+body.ndebele .color-purple { background: var(--purple); }
+body.ndebele .color-pink   { background: var(--pink); }
+
+/* every colour has its own shape in the middle */
+body.ndebele .block::before,
+body.ndebele .piece-block::before {
+    content: "";
+    position: absolute;
+    inset: 16%;
+}
+
+/* diamond */
+body.ndebele .color-red::before {
+    background: #f6efdf;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* triangle pointing up */
+body.ndebele .color-orange::before {
+    background: var(--nd-ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* stepped pyramid */
+body.ndebele .color-yellow::before {
+    background: var(--nd-ink);
+    clip-path: polygon(0 100%, 0 66%, 22% 66%, 22% 33%, 40% 33%, 40% 0, 60% 0, 60% 33%, 78% 33%, 78% 66%, 100% 66%, 100% 100%);
+}
+
+/* triangle pointing down */
+body.ndebele .color-green::before {
+    background: #f6efdf;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* bow tie */
+body.ndebele .color-blue::before {
+    background: #f4c21f;
+    clip-path: polygon(0 0, 50% 40%, 100% 0, 100% 100%, 50% 60%, 0 100%);
+}
+
+/* plus */
+body.ndebele .color-purple::before {
+    background: #f6efdf;
+    clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%);
+}
+
+/* stepped diamond */
+body.ndebele .color-pink::before {
+    background: #f6efdf;
+    clip-path: polygon(40% 0, 60% 0, 60% 20%, 80% 20%, 80% 40%, 100% 40%, 100% 60%, 80% 60%, 80% 80%, 60% 80%, 60% 100%, 40% 100%, 40% 80%, 20% 80%, 20% 60%, 0 60%, 0 40%, 20% 40%, 20% 20%, 40% 20%);
+}
+
+@media (max-width: 450px) {
+
+    body.ndebele .game-container {
+        margin-top: 14px;
+        margin-bottom: 14px;
+        padding: 0 10px 18px;
+        box-shadow: 5px 5px 0 var(--nd-ink);
+    }
+
+    body.ndebele .game-container::before {
+        height: 22px;
+        margin: 0 -10px 18px;
+        background:
+            conic-gradient(from -45deg at bottom, var(--red) 0 90deg, transparent 0) 0 0 / 44px 100%,
+            conic-gradient(from 135deg at top, var(--blue) 0 90deg, transparent 0) 22px 0 / 44px 100%,
+            var(--yellow);
+    }
+}
